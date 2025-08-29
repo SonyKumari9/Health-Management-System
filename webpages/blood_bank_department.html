@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Bank | IAM Hospital - Chhattisgarh</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+    .page-header {
+      background: url('images/bloodbank.jpg') center/cover no-repeat;
+      color: white;
+      height: 40vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .page-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    .page-header h1 {
+      position: relative;
+      z-index: 2;
+      font-size: 2.8rem;
+      font-weight: bold;
+    }
+    .card {
+      border-radius: 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">IAM Hospital</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+        <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+        <li class="nav-item"><a class="nav-link" href="appointments.html">Appointments</a></li>
+        <li class="nav-item"><a class="nav-link" href="patients.html">Patients</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<header class="page-header">
+  <h1>Blood Bank Department</h1>
+</header>
+
+<!-- Intro Section -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-4">Overview & Services</h2>
+    <p class="text-muted text-center mx-auto" style="max-width: 850px;">
+      The Blood Bank at IAM Hospital plays a vital role in saving lives by providing safe, 
+      screened, and reliable blood and blood components. Our facility follows strict 
+      guidelines for donor selection, collection, testing, and storage.
+    </p>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center p-4">
+          <h5 class="fw-bold">Blood Collection</h5>
+          <p>Voluntary and replacement donor programs with proper medical screening and counseling.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center p-4">
+          <h5 class="fw-bold">Blood Testing</h5>
+          <p>Comprehensive testing for HIV, Hepatitis, Malaria, and Syphilis to ensure safety.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center p-4">
+          <h5 class="fw-bold">Component Separation</h5>
+          <p>Availability of Packed Cells, Plasma, Platelets, and Cryoprecipitate for patient needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-4">Our Specialists</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card shadow-sm text-center p-3">
+          <img src="https://randomuser.me/api/portraits/men/50.jpg" class="rounded-circle mx-auto mb-3" width="120" alt="Doctor">
+          <h5 class="fw-bold">Dr. Arvind Rao</h5>
+          <p class="text-muted">Head of Blood Bank (MD, Pathology)</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm text-center p-3">
+          <img src="https://randomuser.me/api/portraits/women/70.jpg" class="rounded-circle mx-auto mb-3" width="120" alt="Doctor">
+          <h5 class="fw-bold">Dr. Priya Sharma</h5>
+          <p class="text-muted">Transfusion Medicine Specialist</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm text-center p-3">
+          <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle mx-auto mb-3" width="120" alt="Doctor">
+          <h5 class="fw-bold">Dr. Suresh Menon</h5>
+          <p class="text-muted">Consultant Hematologist</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Facilities Section -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-4">Facilities Available</h2>
+    <ul class="list-group list-group-flush mx-auto" style="max-width: 700px;">
+      <li class="list-group-item">24/7 Blood Bank Services</li>
+      <li class="list-group-item">Voluntary Blood Donation Camps</li>
+      <li class="list-group-item">Component Separation Unit</li>
+      <li class="list-group-item">State-of-the-art Cold Storage</li>
+      <li class="list-group-item">Emergency Blood Supply</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-4">
+  <p class="mb-0">&copy; 2025 IAM Hospital, Chhattisgarh. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

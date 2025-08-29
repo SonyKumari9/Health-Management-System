@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="jobApp" ng-controller="JobController">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Application | IAM Hospital</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<style>
+/* your CSS (unchanged) */
+body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+  url('images/job_online1.jpg') center/cover no-repeat;
+  color: white; text-align: center; padding: 100px 20px;
+}
+.hero h1 { font-size: 3rem; margin-bottom: 15px; }
+.hero p { font-size: 1.2rem; max-width: 700px; margin: auto; }
+.application-container { background: white; max-width: 700px; margin: 50px auto; border-radius: 15px; padding: 30px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+.step { display: none; transition: all 0.3s ease-in-out; }
+.step.active { display: block; }
+.progressbar { display: flex; justify-content: space-between; counter-reset: step; margin-bottom: 30px; }
+.progressbar li { list-style: none; width: 25%; position: relative; text-align: center; color: gray; }
+.progressbar li::before { content: counter(step); counter-increment: step; width: 30px; height: 30px; line-height: 30px; display: block; border: 2px solid gray; border-radius: 50%; margin: 0 auto 10px; background: white; }
+.progressbar li::after { content: ''; position: absolute; width: 100%; height: 2px; background: gray; top: 15px; left: -50%; z-index: -1; }
+.progressbar li:first-child::after { content: none; }
+.progressbar li.active { color: #0d6efd; }
+.progressbar li.active::before { border-color: #0d6efd; }
+.progressbar li.active + li::after { background: #0d6efd; }
+</style>
+</head>
+<body ng-cloak>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">IAM Hospital</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="career.html">Careers (Home)</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Job Application (Experienced)</h1>
+  <p>Submit your application online and join our healthcare team. Complete the form step by step.</p>
+</section>
+
+<!-- Application Form -->
+<div class="application-container">
+  <ul class="progressbar mb-4">
+    <li class="active">Personal Info</li>
+    <li>Position</li>
+    <li>Resume</li>
+    <li>Confirm</li>
+  </ul>
+
+  <form id="applicationForm" ng-submit="submitForm()">
+    <!-- Step 1: Personal Info -->
+    <div class="step active">
+      <div class="mb-3">
+        <label class="form-label">Full Name*</label>
+        <input type="text" ng-model="formData.fullname" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email*</label>
+        <input type="email" ng-model="formData.email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone*</label>
+        <input type="tel" ng-model="formData.phone" class="form-control" required>
+      </div>
+      <button type="button" class="btn btn-primary mt-2 float-end" onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- Step 2: Position -->
+    <div class="step">
+      <div class="mb-3">
+        <label class="form-label">Position Applied For*</label>
+        <select ng-model="formData.position" class="form-select" required>
+          <option value="">Select Position</option>
+          <option>Consultant Cardiologist</option>
+          <option>Staff Nurse</option>
+          <option>Administrative Staff</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-secondary mt-2" onclick="prevStep()">Back</button>
+      <button type="button" class="btn btn-primary mt-2 float-end" onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- Step 3: Resume Upload -->
+    <div class="step">
+      <div class="mb-3">
+        <label class="form-label">Upload Resume (PDF/DOC)*</label>
+        <input type="file" id="resume" class="form-control" accept=".pdf,.doc,.docx" required onchange="previewFile()">
+      </div>
+      <div id="filePreview" class="mb-3" style="display:none;">
+        <strong>Selected File:</strong> <span id="fileName"></span>
+      </div>
+      <button type="button" class="btn btn-secondary mt-2" onclick="prevStep()">Back</button>
+      <button type="button" class="btn btn-primary mt-2 float-end" onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- Step 4: Confirm -->
+    <div class="step">
+      <h5>Confirm your details before submission:</h5>
+      <ul class="list-group mb-3">
+        <li class="list-group-item">Full Name: {{formData.fullname}}</li>
+        <li class="list-group-item">Email: {{formData.email}}</li>
+        <li class="list-group-item">Phone: {{formData.phone}}</li>
+        <li class="list-group-item">Position: {{formData.position}}</li>
+        <li class="list-group-item">Resume: <span id="confirmResume"></span></li>
+      </ul>
+      <button type="button" class="btn btn-secondary mt-2" onclick="prevStep()">Back</button>
+      <button type="submit" class="btn btn-success mt-2 float-end">Submit</button>
+    </div>
+  </form>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-4 mt-5">
+  <p class="mb-0">&copy; 2025 IAM Hospital, Chhattisgarh. All Rights Reserved.</p>
+</footer>
+
+<script>
+let currentStep = 0;
+const steps = document.querySelectorAll('.step');
+const progressItems = document.querySelectorAll('.progressbar li');
+
+function showStep(n) {
+  steps.forEach((step, i) => step.classList.toggle('active', i === n));
+  progressItems.forEach((item, i) => item.classList.toggle('active', i <= n));
+}
+function nextStep() { currentStep++; showStep(currentStep); }
+function prevStep() { currentStep--; showStep(currentStep); }
+
+function previewFile() {
+  const fileInput = document.getElementById('resume');
+  const filePreview = document.getElementById('filePreview');
+  const fileName = document.getElementById('fileName');
+  if(fileInput.files.length){
+    filePreview.style.display = 'block';
+    fileName.textContent = fileInput.files[0].name;
+  }
+}
+</script>
+
+<script>
+angular.module("jobApp", [])
+.controller("JobController", function($scope, $http) {
+  $scope.formData = {};
+
+  $scope.submitForm = function() {
+    // collect resume file name
+    const resumeFile = document.getElementById("resume").files[0];
+    if (resumeFile) {
+      $scope.formData.resume = resumeFile.name; // only file name (not file upload)
+    }
+
+    $http.post("http://localhost:8082/api/job/experience", $scope.formData)
+      .then(function(response) {
+        alert("Application submitted successfully!");
+        console.log(response.data);
+        location.reload();
+      }, function(error) {
+        alert("Error submitting application.");
+        console.error(error);
+      });
+  };
+});
+</script>
+
+</body>
+</html>

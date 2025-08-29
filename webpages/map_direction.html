@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Map & Directions | IAM Hospital</title>
+
+  <!-- Bootstrap for layout -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-o9N1j8gGk0y0tYp0qkqvQ2Kk4b1rjvQ3vZ5x5w6k0s8="
+    crossorigin=""
+  />
+
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#f8f9fa; }
+    header { background:#0d6efd; color:white; padding:18px 12px; text-align:center; }
+    #map { width:100%; height:520px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+    .controls { background:white; padding:14px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    .mode-btn { cursor:pointer; }
+    .info-box { margin-top:12px; }
+    .small-muted { font-size:.95rem; color:#666; }
+    .badge-mode { font-size: .8rem; margin-left:8px; }
+  </style>
+</head>
+<body>
+    <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand fw-bold">IAM Hospital</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="dashboard_index.html" style="margin-right: 940px;">IAM Hospital(Dashboard)</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <h1 style="margin:0;">Map & Directions — IAM Hospital</h1>
+  <div class="small-muted">Search your location or use device location. Shows Car (gadi), Bike, Walk routes with time & distance.</div>
+</header>
+
+<main class="container my-4">
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="controls">
+        <form id="routeForm" class="row g-2">
+          <div class="col-12">
+            <label class="form-label">Enter your location</label>
+            <input id="start" class="form-control" placeholder="Type address, landmark or pin code (e.g., 'Patna Junction')" />
+          </div>
+
+          <div class="col-7">
+            <label class="form-label">Mode</label>
+            <select id="mode" class="form-select" aria-label="Travel mode">
+              <option value="car">Car (Gadi)</option>
+              <option value="bike">Bike</option>
+              <option value="walk">Walk</option>
+            </select>
+          </div>
+
+          <div class="col-5 d-grid align-self-end">
+            <button class="btn btn-primary" type="submit">Get Route</button>
+          </div>
+
+          <div class="col-12">
+            <button id="locBtn" type="button" class="btn btn-outline-secondary w-100">Use my location</button>
+            <div class="small-muted mt-2">Allow browser location to automatically route from your device.</div>
+          </div>
+        </form>
+
+        <div id="output" class="info-box" style="display:none;">
+          <!-- distance/time/status will go here -->
+        </div>
+
+        <div class="small-muted mt-3">
+          Hospital shown by default. If route backend can't provide a real street route for the selected mode, a straight-line estimate is shown (distance + estimated time).
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div id="map"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="text-center py-3 small-muted">
+  &copy; 2025 IAM Hospital
+</footer>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+/* ------------- CONFIG: change these to match your real hospital ---------------- */
+const HOSPITAL = {
+  name: "IAM Hospital",
+  lat: 25.611000,      // <-- set your hospital latitude
+  lng: 85.144000       // <-- set your hospital longitude
+};
+/* -------------------------------------------------------------------------------- */
+
+let map, hospitalMarker, startMarker, routeLayer;
+const osrmBase = "https://router.project-osrm.org/route/v1"; // demo OSRM (may be limited)
+
+/* utility: human readable duration */
+function formatDuration(s) {
+  if (s < 60) return Math.round(s) + " sec";
+  const m = Math.round(s / 60);
+  if (m < 60) return m + " min";
+  const h = Math.floor(m / 60);
+  const mm = m % 60;
+  return h + " h " + mm + " min";
+}
+function metersToKm(m) { return (m/1000).toFixed(1) + " km"; }
+
+/* Haversine (fallback straight-line) */
+function haversineDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = v => v * Math.PI/180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)*Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c;
+}
+
+/* INIT MAP */
+function initMap(){
+  map = L.map('map').setView([HOSPITAL.lat, HOSPITAL.lng], 13);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  hospitalMarker = L.marker([HOSPITAL.lat, HOSPITAL.lng]).addTo(map)
+    .bindPopup(`<b>${HOSPITAL.name}</b>`).openPopup();
+}
+
+/* clear previous route */
+function clearRoute() {
+  if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
+  if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
+}
+
+/* show route: try OSRM (real street route). If fails, fallback to straight-line estimate */
+async function showRoute(startLat, startLng, startLabel, mode) {
+  clearRoute();
+  const endLat = HOSPITAL.lat, endLng = HOSPITAL.lng;
+
+  startMarker = L.marker([startLat, startLng]).addTo(map).bindPopup(startLabel || "Start").openPopup();
+
+  // OSRM profile mapping
+  const profile = (mode === "car") ? "car" : (mode === "bike" ? "bike" : "foot");
+
+  // Build OSRM request
+  const coords = `${startLng},${startLat};${endLng},${endLat}`;
+  const osrmUrl = `${osrmBase}/${profile}/${coords}?overview=full&geometries=geojson`;
+
+  try {
+    const res = await fetch(osrmUrl);
+    if (res.ok) {
+      const json = await res.json();
+      if (json.code === "Ok" && json.routes && json.routes.length) {
+        const r = json.routes[0];
+        const coordsLatLng = r.geometry.coordinates.map(c => [c[1], c[0]]);
+        routeLayer = L.polyline(coordsLatLng, {color:'#007bff', weight:5, opacity:0.85}).addTo(map);
+        map.fitBounds(routeLayer.getBounds(), {padding:[40,40]});
+
+        const out = `
+          <div><strong>From:</strong> ${startLabel || 'Your location'}</div>
+          <div><strong>To:</strong> ${HOSPITAL.name}</div>
+          <div><strong>Distance:</strong> ${metersToKm(r.distance)}</div>
+          <div><strong>Estimated time:</strong> ${formatDuration(r.duration)}</div>
+          <div class="small-muted mt-2">Route provided by OSRM (street route).</div>
+        `;
+        showOutput(out);
+        return;
+      }
+    }
+    // if we reach here, OSRM didn't produce a usable driving route -> fallback
+  } catch (err) {
+    // network or CORS or server error -> fallback below
+    console.warn("OSRM request failed, falling back to estimate:", err);
+  }
+
+  // FALLBACK: straight-line + estimated time (speeds chosen for quick estimate)
+  const distMeters = haversineDistance(startLat, startLng, endLat, endLng);
+  let speedKmh = (mode === "car") ? 50 : (mode === "bike") ? 15 : 5; // estimated avg speeds
+  const timeHours = (distMeters/1000) / speedKmh;
+  const durationSec = Math.round(timeHours * 3600);
+  routeLayer = L.polyline([[startLat, startLng], [endLat, endLng]], {color:'#ff7b00', dashArray: '8 6', weight:4}).addTo(map);
+  map.fitBounds(routeLayer.getBounds(), {padding:[40,40]});
+
+  const out = `
+    <div><strong>From:</strong> ${startLabel || 'Your location'}</div>
+    <div><strong>To:</strong> ${HOSPITAL.name}</div>
+    <div><strong>Distance (straight-line):</strong> ${metersToKm(distMeters)}</div>
+    <div><strong>Estimated time (approx):</strong> ${formatDuration(durationSec)}</div>
+    <div class="small-muted mt-2">Street routing not available for this mode on demo server — showing straight-line estimate.</div>
+  `;
+  showOutput(out);
+}
+
+/* show output div */
+function showOutput(html) {
+  const out = document.getElementById('output');
+  out.style.display = 'block';
+  out.innerHTML = html;
+}
+
+/* geocode with Nominatim (OpenStreetMap) */
+async function geocode(query) {
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || data.length === 0) return null;
+    return {
+      lat: parseFloat(data[0].lat),
+      lon: parseFloat(data[0].lon),
+      display_name: data[0].display_name
+    };
+  } catch (err) {
+    return null;
+  }
+}
+
+/* handle form submit (address search) */
+document.addEventListener('DOMContentLoaded', () => {
+  initMap();
+
+  const form = document.getElementById('routeForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = document.getElementById('start').value.trim();
+    const mode = document.getElementById('mode').value;
+    if (!q) { alert('Please type your location or use "Use my location".'); return; }
+
+    showOutput('<div class="small-muted">Searching location…</div>');
+    const g = await geocode(q);
+    if (!g) { showOutput('<div class="text-danger">Location not found. Try a different address.</div>'); return; }
+    await showRoute(g.lat, g.lon, g.display_name, mode);
+  });
+
+  // Use my location button
+  document.getElementById('locBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      alert('Geolocation is not supported by your browser.');
+      return;
+    }
+    showOutput('<div class="small-muted">Getting device location…</div>');
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      const mode = document.getElementById('mode').value;
+      await showRoute(lat, lng, 'Device location', mode);
+    }, (err) => {
+      showOutput('<div class="text-danger">Unable to get your location. Check permissions and try again.</div>');
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  });
+});
+</script>
+</body>
+</html>

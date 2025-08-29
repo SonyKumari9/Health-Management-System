@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IAM Hospital — Modern Web 2025</title>
+  <meta name="description" content="IAM Hospital — modern, accessible, responsive webpage with OpenStreetMap for 2025." />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Leaflet (OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <!-- Font Awesome -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <style>
+    :root{--accent:#0d6efd;--muted:#6c757d}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f8fafc}
+    .hero{background:linear-gradient(180deg, rgba(13,110,253,0.08), rgba(13,110,253,0.02));padding:72px 0}
+    .card-spot{border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+    .feature-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    footer{background:#0b1220;color:#dfe7f5}
+    #map{height:360px;border-radius:12px}
+    @media (min-width:1200px){#map{height:420px}}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="#">IAM Hospital</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="career.html">Careers</a></li>
+        <li class="nav-item"><a class="nav-link" href="news.html">Updated News</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#map-section">Find Us</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-outline-primary ms-2" href="#apply">Apply</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold">Compassionate care. Modern facilities. Local to you — 2025</h1>
+        <p class="lead text-muted">IAM Hospital, Chhattisgarh — patient-first services with cutting-edge imaging, specialist clinics, and a community-focused approach.</p>
+        <div class="mt-4">
+          <a href="#services" class="btn btn-primary btn-lg me-2">Our Services</a>
+          <a href="#map-section" class="btn btn-outline-secondary btn-lg">Find Us on Map</a>
+        </div>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0">
+        <div class="card card-spot p-4">
+          <h5 class="mb-3">Quick Contact</h5>
+          <p class="text-muted small">Call, email or request a callback — we're here to help.</p>
+          <div class="d-flex gap-2">
+            <div class="flex-grow-1">
+              <label class="form-label small mb-1">Your name</label>
+              <input class="form-control form-control-sm" id="qc-name" placeholder="Full name" />
+            </div>
+            <div style="width:120px">
+              <label class="form-label small mb-1">Phone</label>
+              <input class="form-control form-control-sm" id="qc-phone" placeholder="+91..." />
+            </div>
+          </div>
+          <div class="mt-3 d-flex justify-content-between align-items-center">
+            <button class="btn btn-primary" onclick="requestCallback()">Request Callback</button>
+            <small class="text-muted">or <a href="#apply">apply online</a></small>
+          </div>
+          <div id="qc-msg" class="mt-2 small text-success" style="display:none">Request sent — we'll call soon.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="services" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h3 class="fw-bold">Our Services</h3>
+      <p class="text-muted">Wide range of departments and 24/7 emergency care.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white card-spot h-100">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon"><a href="cardiology.html"><i class="fa fa-heartbeat fa-lg text-primary"></i></a></div>
+            <div>
+              <h5 class="mb-1">Cardiology</h5>
+              <p class="text-muted small mb-0">Specialist heart care, diagnostics and follow-up clinics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white card-spot h-100">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon"><a href="services.html"><i class="fa fa-stethoscope"></i></a></div>
+            <div>
+              <h5 class="mb-1">All Services</h5>
+              <p class="text-muted small mb-0">Services and comfortable patient rooms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white card-spot h-100">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon"><a href="departments.html"><i class="fa fa-user-nurse fa-lg text-primary"></i></a></div>
+            <div>
+              <h5 class="mb-1">Nursing & Wards</h5>
+              <p class="text-muted small mb-0">Skilled nursing team and comfortable patient rooms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white card-spot h-100">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon"><a href="radiology.html"><i class="fa fa-x-ray fa-lg text-primary"></i></a></div>
+            <div>
+              <h5 class="mb-1">Radiology & Imaging</h5>
+              <p class="text-muted small mb-0">CT, MRI, Ultrasound and digital X-rays with rapid reporting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section" class="py-5 bg-white">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <h4 class="fw-bold">Find IAM Hospital</h4>
+        <p class="text-muted">Interactive OpenStreetMap — drag, zoom, and get directions.</p>
+        <div id="map" class="mb-3"></div>
+        <p class="small text-muted">Map powered by OpenStreetMap and Leaflet.</p>
+      </div>
+      <div class="col-lg-6">
+        <h5>Address & Hours</h5>
+        <p class="mb-1">IAM Hospital, Chhattisgarh</p>
+        <p class="mb-1 text-muted">24 / 7 Emergency • OPD: Mon–Sat 9:00–17:00</p>
+        <a class="btn btn-outline-primary mt-2" href="#">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY / INTERNSHIP FORM -->
+<section id="apply" class="py-5">
+  <div class="container">
+    <div class="card card-spot p-4">
+      <div class="row">
+        <div class="col-lg-6 border-end">
+          <h5 class="fw-bold">Apply Online — 2025</h5>
+          <p class="text-muted small">Quick application for jobs, volunteering or internships.</p>
+          <form id="applyForm" onsubmit="submitApply(event)">
+            <div class="mb-2"><input class="form-control" id="a-name" placeholder="Full name" required></div>
+            <div class="mb-2"><input class="form-control" id="a-email" type="email" placeholder="Email" required></div>
+            <div class="mb-2"><input class="form-control" id="a-phone" placeholder="Phone" required></div>
+            <div class="mb-2"><input class="form-control" id="a-position" placeholder="Position applying for" required></div>
+            <div class="mb-2"><input class="form-control" id="a-address" placeholder="Address" required></div>
+            <div class="mb-2"><textarea class="form-control" id="a-msg" rows="3" placeholder="Short message"></textarea></div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary" type="submit">Submit Application</button>
+              <button class="btn btn-outline-secondary" type="button" onclick="document.getElementById('applyForm').reset()">Reset</button>
+            </div>
+            <div id="apply-res" class="mt-2 small text-success" style="display:none"></div>
+          </form>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center">
+          <img src="images/Hospital.jpg" alt="hospital" class="img-fluid rounded" style="max-height:440px;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-4">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <strong>IAM Hospital</strong>
+      <div class="small text-muted">© 2025 IAM Hospital, Chhattisgarh — All rights reserved.</div>
+    </div>
+    <div class="text-muted small">Built for accessibility • Mobile-first • OSM map</div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Callback request demo
+  function requestCallback(){
+    const name = document.getElementById('qc-name').value.trim();
+    const phone = document.getElementById('qc-phone').value.trim();
+    if(!phone){ alert('Please enter phone number.'); return; }
+    document.getElementById('qc-msg').style.display = 'block';
+    setTimeout(()=>document.getElementById('qc-msg').style.display='none',3000);
+    console.log('Callback requested', {name, phone});
+  }
+
+  // Leaflet map
+  const map = L.map('map').setView([21.2500,81.6296], 12); // Raipur
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  L.marker([21.2500,81.6296]).addTo(map).bindPopup('<strong>IAM Hospital</strong><br/>Chhattisgarh').openPopup();
+
+  // Apply Online - submit to backend
+  function submitApply(e){
+    e.preventDefault();
+    const data = {
+      id: Math.floor(Math.random()*1000),
+      name: document.getElementById('a-name').value.trim(),
+      email: document.getElementById('a-email').value.trim(),
+      phone: document.getElementById('a-phone').value.trim(),
+      position: document.getElementById('a-position').value.trim(),
+      address: document.getElementById('a-address').value.trim(),
+      msg: document.getElementById('a-msg').value.trim()
+    };
+    fetch('http://localhost:8082/api/intership/save', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+      const resDiv = document.getElementById('apply-res');
+      resDiv.style.display = 'block';
+      resDiv.textContent = 'Application submitted successfully!';
+      document.getElementById('applyForm').reset();
+      setTimeout(()=>resDiv.style.display='none',3000);
+    })
+    .catch(err => alert('Error submitting application: '+err));
+  }
+</script>
+
+</body>
+</html>

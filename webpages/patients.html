@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="healthcareApp">
+<head>
+  <meta charset="UTF-8">
+  <title>IAM Hospital - Patients</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <link rel="stylesheet" href="css/patients.css">
+
+</head>
+<body ng-controller="PatientController">
+
+  <div class="navbar">
+    IAM Hospital - Chhattisgarh
+    <span style="margin-left: 550px;"><a class="nav-link" href="dashboard_index.html">IAM Hospital(Dashboard)</a></span>
+  </div>
+
+  <div class="container">
+    <h2>Patient Records</h2>
+
+    <!-- Patients Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Disease</th>
+          <th>Contact</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="patient in getPaginatedPatients()">
+          <td>{{patient.id}}</td>
+          <td>{{patient.name}}</td>
+          <td>{{patient.age}}</td>
+          <td>{{patient.gender}}</td>
+          <td>{{patient.disease}}</td>
+          <td>{{patient.contact}}</td>
+          <td>
+            <button ng-click="editPatient(patient)">Edit</button>
+            <button ng-click="deletePatient(patient.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination Controls -->
+    <div class="pagination">
+      <button ng-click="prevPage()" ng-disabled="currentPage == 0">Previous</button>
+      Page {{currentPage + 1}} of {{totalPages}}
+      <button ng-click="nextPage()" ng-disabled="currentPage >= totalPages - 1">Next</button>
+    </div>
+
+    <!-- Add Patient Section -->
+    <div class="form-section">
+      <h3>Add New Patient</h3>
+      <div class="form-group">
+        <input type="text" ng-model="newPatient.name" placeholder="Full Name">
+      </div>
+      <div class="form-group">
+        <input type="number" ng-model="newPatient.age" placeholder="Age">
+      </div>
+      <div class="form-group">
+        <select ng-model="newPatient.gender">
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input type="text" ng-model="newPatient.disease" placeholder="Disease/Condition">
+      </div>
+      <div class="form-group">
+        <input type="text" ng-model="newPatient.contact" placeholder="Contact Number" maxlength="10" ng-required="true" ng-pattern="/^\d{10}$/">
+      </div>
+      <button ng-click="addPatient()">Add Patient</button>
+      <p style="margin-top:10px; font-weight:bold;" ng-style="{'color': messageColor}">{{message}}</p>
+    </div>
+  </div>
+
+  <!-- Edit Patient Modal -->
+  <div id="editPatientModal" class="modal" ng-show="showEditModal">
+    <div class="modal-content">
+      <span class="close" ng-click="closeModal()">&times;</span>
+      <h3>Edit Patient</h3>
+      <div class="form-group">
+        <input type="text" ng-model="newPatient.name" placeholder="Full Name">
+      </div>
+      <div class="form-group">
+        <input type="number" ng-model="newPatient.age" placeholder="Age">
+      </div>
+      <div class="form-group">
+        <select ng-model="newPatient.gender">
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input type="text" ng-model="newPatient.disease" placeholder="Disease/Condition">
+      </div>
+      <div class="form-group">
+        <input type="text" ng-model="newPatient.contact" placeholder="Contact Number" maxlength="10" ng-required="true" ng-pattern="/^\d{10}$/">
+      </div>
+      <button ng-click="updatePatient()">Update</button>
+      <button ng-click="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+  var app = angular.module("healthcareApp", []);
+
+  app.controller("PatientController", function($scope, $http) {
+    var baseUrl = "http://localhost:8082/api/patients"; 
+
+    $scope.patients = [];
+    $scope.newPatient = {};
+    $scope.message = "";
+    $scope.editMode = false;
+    $scope.showEditModal = false;
+
+    // Pagination
+    $scope.currentPage = 0;
+    $scope.pageSize = 2;
+    $scope.totalPages = 0;
+
+    function loadPatients() {
+      $http.get(baseUrl).then(function(response) {
+        $scope.patients = response.data;
+        $scope.totalPages = Math.ceil($scope.patients.length / $scope.pageSize);
+      });
+    }
+
+    $scope.getPaginatedPatients = function() {
+      var start = $scope.currentPage * $scope.pageSize;
+      return $scope.patients.slice(start, start + $scope.pageSize);
+    };
+
+    $scope.nextPage = function() {
+      if ($scope.currentPage < $scope.totalPages - 1) {
+        $scope.currentPage++;
+      }
+    };
+
+    $scope.prevPage = function() {
+      if ($scope.currentPage > 0) {
+        $scope.currentPage--;
+      }
+    };
+
+    // Add Patient
+    $scope.addPatient = function() {
+      $http.post(baseUrl, $scope.newPatient).then(function(response) {
+        $scope.message = "Patient added successfully!";
+        $scope.messageColor = "green";
+        $scope.newPatient = {};
+        loadPatients();
+      });
+    };
+
+    // Edit Patient -> Open Modal
+    $scope.editPatient = function(patient) {
+      $scope.editMode = true;
+      $scope.newPatient = angular.copy(patient);
+      $scope.showEditModal = true;
+    };
+
+    // Update Patient
+    $scope.updatePatient = function() {
+      $http.put(baseUrl + "/" + $scope.newPatient.id, $scope.newPatient).then(function(response) {
+        $scope.message = "Patient updated successfully!";
+        $scope.messageColor = "blue";
+        $scope.closeModal();
+        loadPatients();
+      });
+    };
+
+    // Close Modal
+    $scope.closeModal = function() {
+      $scope.showEditModal = false;
+      $scope.newPatient = {};
+      $scope.editMode = false;
+    };
+
+    // Delete Patient
+    $scope.deletePatient = function(id) {
+      if(confirm("Are you sure you want to delete this patient?")) {
+        $http.delete(baseUrl + "/" + id).then(function(response) {
+          $scope.message = response.data;
+          $scope.messageColor = "red";
+          loadPatients();
+        });
+      }
+    };
+
+    loadPatients();
+  });
+  </script>
+
+</body>
+</html>

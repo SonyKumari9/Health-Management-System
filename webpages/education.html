@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Education & Training | IAM Hospital</title>
+
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <style>
+    body{font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; background:#f8fafc;}
+    .hero{
+      background:linear-gradient(135deg,#0d6efd 0%,#17a2b8 100%);
+      color:#fff; border-bottom-left-radius:32px; border-bottom-right-radius:32px;
+    }
+    .hero .badge{background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.4); }
+    .card-program{transition:transform .15s ease, box-shadow .15s ease; border:0; border-radius:18px;}
+    .card-program:hover{transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,.08);}
+    .chip{cursor:pointer; user-select:none;}
+    .chip.active{background:#0d6efd; color:#fff; border-color:#0d6efd;}
+    .stat-box{background:#fff; border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.06);}
+    .section-title{font-weight:800;}
+    .pill{border-radius:30px; padding:.35rem .75rem; border:1px solid #e5e7eb; background:#fff;}
+    .timeline{position:relative; padding-left:1rem;}
+    .timeline::before{content:""; position:absolute; left:.5rem; top:.25rem; bottom:.25rem; width:2px; background:#e5e7eb;}
+    .timeline li{list-style:none; margin-bottom:1rem; position:relative; padding-left:1.5rem;}
+    .timeline li::before{content:""; position:absolute; left:-.1rem; top:.35rem; width:10px; height:10px; border-radius:50%; background:#0d6efd;}
+    .footer{background:#0b1727; color:#c8d3e2;}
+    .form-floating textarea{height:140px;}
+  </style>
+
+  <style>
+  .pill {
+    display: inline-block;
+    background-color: #f1f5f9;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 25px;
+    margin: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .pill i {
+    color: #0d6efd;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">IAM Hospital</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navMain" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="dashboard_index.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="map_direction.html">Map</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero py-5">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill me-2 mb-3">Medical • Nursing • Allied Health • CME</span>
+          <h1 class="display-5 fw-bold">Education & Training at IAM Hospital</h1>
+          <p class="lead mb-4">Build your career with hands-on clinical exposure, simulation-based learning, research mentorship, and industry-recognized certifications.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <div class="pills">
+  <span class="pill"><i class="bi bi-hospital me-1"></i><b style="color: black;">On-campus Rotations</b></span>
+  <span class="pill"><i class="bi bi-cpu me-1"></i><b style="color: black;">Simulation Lab</b></span>
+  <span class="pill"><i class="bi bi-mortarboard me-1"></i><b style="color: black;">Scholarships</b></span>
+  <span class="pill"><i class="bi bi-patch-check me-1"></i><b style="color: black;">NABH/JCI-aligned</b></span>
+</div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <a class="btn btn-light text-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#applyModal"><i class="bi bi-pencil-square me-1"></i>Apply Now</a>
+            <a class="btn btn-outline-light" href="#programs"><i class="bi bi-grid me-1"></i>Explore Programs</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="stat-box p-4">
+            <div class="row g-3 text-center">
+              <div class="col-6">
+                <h2 class="fw-bold mb-0" id="stat1">0</h2>
+                <small class="text-muted">Active Students</small>
+              </div>
+              <div class="col-6">
+                <h2 class="fw-bold mb-0" id="stat2">0</h2>
+                <small class="text-muted">Clinical Hours / year</small>
+              </div>
+              <div class="col-6">
+                <h2 class="fw-bold mb-0" id="stat3">0%</h2>
+                <small class="text-muted">Placement Rate</small>
+              </div>
+              <div class="col-6">
+                <h2 class="fw-bold mb-0" id="stat4">0</h2>
+                <small class="text-muted">Faculty Mentors</small>
+              </div>
+            </div>
+            <div class="mt-3 small text-muted text-center">Last updated: Aug 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROGRAMS -->
+  <section id="programs" class="container py-5">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+      <h2 class="section-title mb-2">Programs & Courses</h2>
+      <div class="d-flex gap-2">
+        <input id="searchInput" class="form-control" placeholder="Search programs, eg. Pediatrics, BSc Nursing" />
+        <select id="durationSelect" class="form-select">
+          <option value="">Any Duration</option>
+          <option value="short">≤ 6 months</option>
+          <option value="one">1 year</option>
+          <option value="two">2 years</option>
+          <option value="threeplus">≥ 3 years</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap mb-4">
+      <span class="chip pill" data-cat="">All</span>
+      <span class="chip pill" data-cat="medical"><i class="bi bi-heart-pulse me-1"></i>Medical</span>
+      <span class="chip pill" data-cat="nursing"><i class="bi bi-bandaid me-1"></i>Nursing</span>
+      <span class="chip pill" data-cat="allied"><i class="bi bi-activity me-1"></i>Allied Health</span>
+      <span class="chip pill" data-cat="residency"><i class="bi bi-person-badge me-1"></i>Residency & Fellowship</span>
+      <span class="chip pill" data-cat="cme"><i class="bi bi-journal-medical me-1"></i>CME / CPD</span>
+    </div>
+
+    <div class="row g-4" id="programGrid"></div>
+  </section>
+
+  <!-- CURRICULUM & CLINICAL TRAINING -->
+  <section class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h4 class="section-title mb-3"><i class="bi bi-journal-text me-2 text-primary"></i>Curriculum Highlights</h4>
+            <ul class="mb-0">
+              <li>Integrated basic sciences with early clinical exposure</li>
+              <li>Simulation-based skill training (ACLS/BLS, airway, cath-lab basics)</li>
+              <li>Interdisciplinary rounds with Cardiology, Critical Care, Surgery, Pediatrics</li>
+              <li>EBM seminars, case presentations, morbidity & mortality meets</li>
+              <li>Electives, community postings, and telemedicine clinics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h4 class="section-title mb-3"><i class="bi bi-stethoscope me-2 text-primary"></i>Clinical Training</h4>
+            <ul class="mb-0">
+              <li>Rotations across ICU, ER, OT, Cath Lab, Wards, OPD</li>
+              <li>Direct mentorship by consultants & nurse educators</li>
+              <li>Structured logbook & workplace-based assessments (Mini-CEX, DOPS)</li>
+              <li>OSCE/OSPE-aligned practical evaluations</li>
+              <li>Ethics, patient safety, informed consent & communication modules</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATION, RESEARCH, SCHOLARSHIPS -->
+  <section class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h5 class="section-title mb-2"><i class="bi bi-cpu me-2 text-primary"></i>Simulation Lab</h5>
+            <p class="text-muted">High-fidelity mannequins, VR modules, and scenario-based drills for emergency response, airway management, and CPR.</p>
+            <ul class="mb-0 small">
+              <li>Team-based crisis resource management</li>
+              <li>Debriefing with video analytics</li>
+              <li>Skill stations & checklists</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h5 class="section-title mb-2"><i class="bi bi-search-heart me-2 text-primary"></i>Research & Innovation</h5>
+            <p class="text-muted">Join ongoing studies, quality improvement projects, and device trials under faculty guidance.</p>
+            <ul class="mb-0 small">
+              <li>Journal clubs & protocol workshops</li>
+              <li>Biostatistics & ethics approvals support</li>
+              <li>Conference abstracts & publications</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h5 class="section-title mb-2"><i class="bi bi-award me-2 text-primary"></i>Scholarships & Aid</h5>
+            <p class="text-muted">Merit, need-based, and nurse-leadership scholarships; fee waivers for top scorers.</p>
+            <ul class="mb-0 small">
+              <li>Work-study & stipend options</li>
+              <li>Installment plans</li>
+              <li>External grant guidance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACEMENTS & STUDENT LIFE -->
+  <section class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h4 class="section-title mb-3"><i class="bi bi-briefcase me-2 text-primary"></i>Placements</h4>
+            <ul class="mb-0">
+              <li>Dedicated Career & Placement Cell</li>
+              <li>Mock interviews, resume clinics, OSCE prep</li>
+              <li>Partner hospitals & international pathways</li>
+              <li>Alumni mentor network</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-transparent">
+            <span class="badge text-bg-success">95%+ placement</span>
+            <span class="badge text-bg-info">Top recruiters: Multi-specialty hospitals</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h4 class="section-title mb-3"><i class="bi bi-people me-2 text-primary"></i>Student Life</h4>
+            <ul class="mb-0">
+              <li>Clubs: Research, Sports, Arts-in-Medicine, Community Health</li>
+              <li>Wellness: Counseling, mindfulness, peer support</li>
+              <li>Events: Health camps, CME days, hackathons</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-transparent">
+            <span class="badge text-bg-warning"><i class="bi bi-emoji-smile me-1"></i>Supportive campus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPORTANT DATES / EVENTS -->
+  <section class="container py-5">
+    <h3 class="section-title mb-3"><i class="bi bi-calendar3 me-2 text-primary"></i>Important Dates</h3>
+    <ul class="timeline">
+      <li><strong>Admissions Open:</strong> 01 Aug 2025</li>
+      <li><strong>Entrance & Interview Window:</strong> 10–25 Sep 2025</li>
+      <li><strong>Orientation:</strong> 10 Oct 2025</li>
+      <li><strong>Semester Begins:</strong> 13 Oct 2025</li>
+    </ul>
+  </section>
+
+  <!-- FAQs -->
+  <section class="container py-5">
+    <h3 class="section-title mb-3"><i class="bi bi-question-circle me-2 text-primary"></i>FAQs</h3>
+    <div class="accordion" id="faqAcc">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="f1">
+          <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#c1">What are the eligibility criteria?</button>
+        </h2>
+        <div id="c1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+          <div class="accordion-body">
+            Varies by program. Typical requirements: Class 12 (Science) for Nursing/Allied, MBBS for Residency, and completion certificates for CME.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="f2">
+          <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#c2">Do you offer hostel facilities?</button>
+        </h2>
+        <div id="c2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+          <div class="accordion-body">Yes. Separate, secure hostels with study areas, internet, and mess facilities.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="f3">
+          <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#c3">Are there scholarships?</button>
+        </h2>
+        <div id="c3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+          <div class="accordion-body">Yes—merit-based, need-based, and nurse-leadership scholarships. See the Scholarships section above.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / APPLY -->
+  <section class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h4 class="section-title mb-3"><i class="bi bi-envelope-paper me-2 text-primary"></i>Contact Education Office</h4>
+            <p class="text-muted">For program queries, admissions, or partnerships, reach us:</p>
+            <ul class="list-unstyled mb-3">
+              <li><i class="bi bi-telephone me-2"></i>+91-22-1234-5678</li>
+              <li><i class="bi bi-envelope me-2"></i>education@iamhospital.org</li>
+              <li><i class="bi bi-geo-alt me-2"></i>IAM Hospital Academic Block, Mumbai</li>
+            </ul>
+            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#applyModal"><i class="bi bi-file-earmark-text me-1"></i> Quick Apply</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100 card-program">
+          <div class="card-body">
+            <h4 class="section-title mb-3"><i class="bi bi-download me-2 text-primary"></i>Downloads</h4>
+            <ul class="mb-0">
+              <li><a href="#" class="link-primary">Academic Prospectus (PDF)</a></li>
+              <li><a href="#" class="link-primary">Program-wise Syllabi (ZIP)</a></li>
+              <li><a href="#" class="link-primary">Clinical Rotation Handbook (PDF)</a></li>
+              <li><a href="#" class="link-primary">Scholarship Policy (PDF)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <p class="mb-0">© 2025 IAM Hospital — Center for Medical Education</p>
+      <div class="small">Committed to Ethics • Excellence • Experience • Expertise</div>
+    </div>
+  </footer>
+
+  <!-- APPLY MODAL -->
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <form id="applyForm">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="bi bi-pencil-square me-1"></i>Program Application</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input class="form-control" id="fullName" placeholder="Full Name" required/>
+                  <label for="fullName">Full Name</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="email" placeholder="Email" required/>
+                  <label for="email">Email</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <select id="programSelect" class="form-select" required></select>
+                  <label for="programSelect">Program</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input class="form-control" id="phone" placeholder="Phone" />
+                  <label for="phone">Phone</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="statement" placeholder="Statement of Purpose"></textarea>
+                  <label for="statement">Statement of Purpose (optional)</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="agree" required>
+                  <label class="form-check-label" for="agree">
+                    I confirm all details are correct and I agree to be contacted by IAM Hospital.
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary" type="submit">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ----- Stats counter (fun) -----
+    function animateValue(id, start, end, duration, suffix=""){
+      const obj = document.getElementById(id);
+      const range = end - start;
+      const stepTime = Math.max(Math.floor(duration / Math.abs(range || 1)), 20);
+      let current = start;
+      const timer = setInterval(function(){
+        current += (end>start?1:-1);
+        obj.textContent = current + suffix;
+        if (current === end) clearInterval(timer);
+      }, stepTime);
+    }
+    animateValue("stat1", 0, 850, 800);
+    animateValue("stat2", 0, 120000, 800);
+    animateValue("stat3", 0, 96, 800, "%");
+    animateValue("stat4", 0, 140, 800);
+
+    // ----- Program Data -----
+    const programs = [
+      // Medical
+      { id:1, title:"MBBS Clinical Clerkship (Affiliated)", cat:"medical", durationMonths:24, level:"UG Clinical", tags:["Rotations","Wards","OPD"], desc:"Two-year structured clerkship with rotations across Medicine, Surgery, Pediatrics, OBGYN, Orthopedics, and Community Health.", seats:60 },
+      { id:2, title:"MD/DNB Internal Medicine Residency", cat:"residency", durationMonths:36, level:"PG", tags:["ICU","ER","Research"], desc:"Three-year postgraduate training with ICU exposure, grand rounds, and research thesis.", seats:16 },
+      { id:3, title:"DM Cardiology Fellowship", cat:"residency", durationMonths:36, level:"Super-specialty", tags:["Cath Lab","Echo","EP"], desc:"Advanced interventional and non-invasive cardiology training with cath-lab exposure.", seats:6 },
+
+      // Nursing
+      { id:4, title:"BSc Nursing (Basic)", cat:"nursing", durationMonths:48, level:"UG", tags:["Clinical","Simulation"], desc:"Comprehensive four-year program with supervised clinical postings and nurse-educator mentorship.", seats:80 },
+      { id:5, title:"Post Basic BSc Nursing", cat:"nursing", durationMonths:24, level:"UG (Bridge)", tags:["Leadership","Community"], desc:"Bridge program emphasizing leadership, critical care, and community health.", seats:40 },
+      { id:6, title:"MSc Nursing (Critical Care / Cardio)", cat:"nursing", durationMonths:24, level:"PG", tags:["ICU","OT","Research"], desc:"Advanced practice nursing with ICU/OT rotations and research dissertation.", seats:20 },
+
+      // Allied Health
+      { id:7, title:"BPT Physiotherapy", cat:"allied", durationMonths:48, level:"UG", tags:["Rehab","Sports"], desc:"Evidence-based musculoskeletal & neuro rehab, community postings, and sports clinic exposure.", seats:50 },
+      { id:8, title:"BSc Medical Laboratory Technology (MLT)", cat:"allied", durationMonths:36, level:"UG", tags:["Lab","Diagnostics"], desc:"Clinical chemistry, hematology, microbiology with NABL-aligned quality training.", seats:45 },
+      { id:9, title:"BSc Operation Theatre & Anesthesia Technology (OTAT)", cat:"allied", durationMonths:36, level:"UG", tags:["OT","Anesthesia"], desc:"OT assistance, anesthesia support, sterilization and infection control practices.", seats:35 },
+
+      // CME / CPD Short Courses
+      { id:10, title:"ACLS & BLS Provider Course", cat:"cme", durationMonths:1, level:"Certification", tags:["Simulation","Emergency"], desc:"American Heart Association-aligned resuscitation training with mannequins and megacode.", seats:30 },
+      { id:11, title:"ECG & Arrhythmia Masterclass", cat:"cme", durationMonths:1, level:"Certificate", tags:["Cardio","OPD"], desc:"12-lead interpretation, brady/tachy algorithms, case-based learning.", seats:40 },
+      { id:12, title:"Infection Prevention & Control (IPC) Workshop", cat:"cme", durationMonths:1, level:"Workshop", tags:["Quality","Safety"], desc:"Bundles, audits, hand hygiene, device-associated infection prevention.", seats:30 },
+    ];
+
+    // ----- Build Program Cards -----
+    const programGrid = document.getElementById("programGrid");
+    const programSelect = document.getElementById("programSelect");
+    function durationBucket(m){
+      if(m<=6) return "short";
+      if(m<=12) return "one";
+      if(m<=24) return "two";
+      return "threeplus";
+    }
+    function makeTagPills(tags){
+      return tags.map(t=>`<span class="badge text-bg-light me-1 mb-1">${t}</span>`).join("");
+    }
+    function renderPrograms(){
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const activeChip = document.querySelector(".chip.active");
+      const cat = activeChip ? activeChip.dataset.cat : "";
+      const dur = document.getElementById("durationSelect").value;
+      const items = programs.filter(p=>{
+        const matchesCat = !cat || p.cat===cat;
+        const matchesQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.join(" ").toLowerCase().includes(q);
+        const matchesDur = !dur || durationBucket(p.durationMonths)===dur;
+        return matchesCat && matchesQ && matchesDur;
+      });
+      programGrid.innerHTML = items.map(p=>`
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-program h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <h5 class="card-title fw-bold">${p.title}</h5>
+                <span class="badge ${p.cat==='medical'?'text-bg-primary':p.cat==='nursing'?'text-bg-success':p.cat==='allied'?'text-bg-warning':p.cat==='residency'?'text-bg-danger':'text-bg-info'} text-wrap">${p.cat.toUpperCase()}</span>
+              </div>
+              <p class="card-text text-muted">${p.desc}</p>
+              <div class="mb-2">
+                ${makeTagPills(p.tags)}
+              </div>
+              <div class="d-flex gap-2 flex-wrap small text-muted">
+                <span class="pill"><i class="bi bi-clock me-1"></i>${p.durationMonths} months</span>
+                <span class="pill"><i class="bi bi-person-vcard me-1"></i>${p.level}</span>
+                <span class="pill"><i class="bi bi-people me-1"></i>${p.seats} seats</span>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm flex-fill" onclick="openApply(${p.id})"><i class="bi bi-pencil"></i> Apply</button>
+              <button class="btn btn-outline-dark btn-sm flex-fill" onclick="alert('Syllabus download coming soon')"><i class="bi bi-file-earmark-text"></i> Syllabus</button>
+            </div>
+          </div>
+        </div>
+      `).join("") || `<div class="col-12"><div class="alert alert-warning">No programs match your filters.</div></div>`;
+      // Update modal select
+      programSelect.innerHTML = programs.map(p=>`<option value="${p.title}">${p.title}</option>`).join("");
+    }
+
+    // ----- Filters -----
+    const chips = document.querySelectorAll(".chip");
+    chips.forEach(ch=>{
+      ch.addEventListener("click", ()=>{
+        chips.forEach(c=>c.classList.remove("active"));
+        ch.classList.add("active");
+        renderPrograms();
+      });
+    });
+    document.getElementById("searchInput").addEventListener("input", renderPrograms);
+    document.getElementById("durationSelect").addEventListener("change", renderPrograms);
+
+    // default chip: All
+    document.querySelector('.chip[data-cat=""]').classList.add("active");
+
+    // ----- Apply flow -----
+    function openApply(id){
+      const prog = programs.find(p=>p.id===id);
+      if(prog){
+        programSelect.value = prog.title;
+      }
+      const modal = new bootstrap.Modal(document.getElementById("applyModal"));
+      modal.show();
+    }
+    window.openApply = openApply;
+
+    document.getElementById("applyForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const program = document.getElementById("programSelect").value;
+      if(!name || !email || !program){ alert("Please fill all required fields."); return; }
+      alert("Application submitted for: " + program + "\\nThank you, " + name + "!");
+      this.reset();
+      const modalEl = document.getElementById("applyModal");
+      bootstrap.Modal.getInstance(modalEl).hide();
+    });
+
+    // Initial render
+    renderPrograms();
+  </script>
+</body>
+</html>

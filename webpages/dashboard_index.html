@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #0d6efd, #004aad);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .navbar .navbar-brand, 
+    .navbar .nav-link {
+      color: white !important;
+    }
+    .navbar .nav-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      height: calc(100% - 56px);
+      width: 230px;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      padding-top: 20px;
+      overflow-y: auto;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .sidebar a i {
+      margin-right: 10px;
+      color: #0d6efd;
+    }
+    .sidebar a:hover {
+      background: #f1f5ff;
+      color: #0d6efd;
+      padding-left: 25px;
+    }
+
+    /* Content */
+    .content {
+      margin-left: 230px;
+      margin-top: 70px;
+      padding: 30px;
+    }
+
+    /* Dashboard circles */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 30px;
+    }
+    .circle-card {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: #333;
+    }
+    .circle-card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+      background: #f8f9fa;
+    }
+    .circle-card i {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #0d6efd;
+    }
+    .circle-card span {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-weight: bold;
+      margin: 50px 0 20px;
+      position: relative;
+      text-transform: uppercase;
+      color: #004aad;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #0d6efd;
+      margin-top: 8px;
+    }
+
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .card img {
+      border-radius: 10px;
+      max-height: 200px;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+
+    /* Buttons */
+    .btn-sm {
+      font-size: 0.8rem;
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#"><i class="fa fa-hospital"></i> IAM Hospital</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="news.html"><i class="fa fa-newspaper"></i> News</a></li>
+          <li class="nav-item"><a class="nav-link" href="career.html"><i class="fa fa-briefcase-medical"></i> Careers</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <!-- Sidebar Menu -->
+<div class="sidebar">
+  <a href="education.html"><i class="fa fa-stethoscope"></i> Education</a>
+  <a href="map_direction.html"><i class="fa fa-map-marked-alt"></i> Map flex-direction</a>
+    <a href="emergency.html"><i class="fa fa-ambulance"></i> Emergency & Critical Care</a>
+    <a href="services.html"><i class="fa fa-procedures"></i> Outpatient & Inpatient Services</a>
+    <a href="departments.html"><i class="fa fa-hospital-user"></i> Medical Departments</a>
+    <a href="surgery_department.html"><i class="fa fa-user-md"></i> Surgical Departments</a>
+    <a href="laboratory.html"><i class="fa fa-vials"></i> Diagnostics & Laboratory</a>
+    <a href="support_rehabilitation.html"><i class="fa fa-hand-holding-medical"></i> Support & Rehabilitation</a>
+    <a href="administration.html"><i class="fa fa-briefcase-medical"></i> Administration & Services</a>
+    <a href="ratings.html"><i class="fa fa-laptop-medical"></i> Response & Ratings</a>
+    <a href="departments.html"><i class="fa fa-sitemap"></i> Departments</a>
+    <a href="survey_regulation.html"><i class="fa fa-file-medical"></i> Survey Protocol, Regulations,Guidlines for Hospital</a>
+</div>
+
+
+  <!-- Main Content -->
+  <div class="content">
+    <h3 class="mb-4">Hospital Dashboard</h3>
+
+    <!-- Dashboard Circles -->
+    <div class="dashboard mb-5">
+      <a href="home.html" class="circle-card"><i class="fa fa-house"></i><span>Home</span></a>
+      <a href="hospital-erp.html" class="circle-card"><i class="fa fa-laptop-medical"></i><span>ERP Home</span></a>
+      <a href="about.html" class="circle-card"><i class="fa fa-hospital"></i><span>About Us</span></a>
+      <a href="services.html" class="circle-card"><i class="fa fa-stethoscope"></i><span>Services</span></a>
+      <a href="departments.html" class="circle-card"><i class="fa fa-sitemap"></i><span>Departments</span></a>
+      <a href="doctors.html" class="circle-card"><i class="fa fa-user-doctor"></i><span>Doctors</span></a>
+      <a href="appointments.html" class="circle-card"><i class="fa fa-calendar-check"></i><span>Appointments</span></a>
+      <a href="patients.html" class="circle-card"><i class="fa fa-users"></i><span>Patients</span></a>
+      <a href="patient_resources.html" class="circle-card"><i class="fa fa-file-medical"></i><span>Patient Resources</span></a>
+      <a href="billing_payment.html" class="circle-card"><i class="fa fa-credit-card"></i><span>Payment</span></a>
+      <a href="heart_hospital_dashboard.html" class="circle-card"><i class="fa fa-heartbeat"></i><span>Dashboard</span></a>
+      <a href="news.html" class="circle-card"><i class="fa fa-newspaper"></i><span>News</span></a>
+      <a href="career.html" class="circle-card"><i class="fa fa-briefcase-medical"></i><span>Careers</span></a>
+      <a href="gallery.html" class="circle-card"><i class="fa fa-images"></i><span>Gallery</span></a>
+      <a href="contact.html" class="circle-card"><i class="fa fa-envelope"></i><span>Contact</span></a>
+      <a href="emergency.html" class="circle-card"><i class="fa fa-truck-medical"></i><span>Emergency</span></a>
+      <a href="icu.html" class="circle-card"><i class="fa fa-bed-pulse"></i><span>ICU</span></a>
+      <a href="surgery_department.html" class="circle-card"><i class="fa fa-scalpel"></i><span>Surgery</span></a>
+      <a href="compalin_portal.html" class="circle-card"><i class="fa fa-circle-exclamation"></i><span>Complaint Portal</span></a>
+    </div>
+
+    <!-- Testimonials -->
+    <h3 class="section-title">Patients Say About Us</h3>
+    <div class="row">
+      
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/dr3.jpg"  style="width: 80%;"  class="img-fluid rounded mb-2" alt="Patient testimonial">
+          <h6>Padma Prabhakar</h6>
+          <p>
+        I first came to know about this hospital through my sister, and since then, for the past four years, I have been visiting here mainly for orthopedic treatments.
+        What I truly appreciate is the commitment of the doctors, staff, and the care provided during treatment sessions—they approach everything with genuine dedication. 
+      We were so satisfied that we even recommended this healthcare centre to our relatives. During my stay here, I also felt at ease and well taken care of.
+        </p>
+          <p class="collapse" id="t1">
+            Since I have known about this hospital or healthcare centre through my sister,
+            I have started coming to this hospital since four years, especially for orthopedic problems. 
+            I find this healthcare centre has dedicated staffs, doctors and treatments sessions to be very dedicated, 
+            and take interest in whatever they do. In fact we have recommended about this centre to our relatives. 
+            I also felt relaxed during these days of my stay.
+          </p>
+          <button class="btn btn-sm btn-primary" data-bs-toggle="collapse" data-bs-target="#t1">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/dr2.jpg"  style="width: 50%;" class="img-fluid rounded mb-2" alt="Patient testimonial">
+          <h6>Nageshwar B K</h6>
+          <p>“It was a wonderful experience from admission to discharge. The hospital is very well maintained, and Dr. Prasan Shankar 
+            with his team showed great compassion and commitment.
+             Their expertise and humane approach impressed me, and I’m grateful to every staff member for my speedy recovery.”</p>
+          <p class="collapse" id="t2">
+            It was a very positive experience from admission till discharge. The hospital is maintained excellently. 
+            Thanks to Dr Prasan Shankar & his team for their smiles, compassion & commitment. 
+            Extremely qualified doctors with humane approach towards patients. 
+            I am impressed & feel to refer any patient who require treatment at I-AIM. 
+            I thank each & every member of this hospital team for my speedy recovery.
+          </p>
+          <button class="btn btn-sm btn-primary" data-bs-toggle="collapse" data-bs-target="#t2">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/dr4.jpg" style="width: 30%;" class="img-fluid rounded mb-2" alt="Patient testimonial">
+          <h6>Pavan Kumari</h6>
+          <p>Overall, the atmosphere of the hospital was very pleasant and welcoming. I am truly satisfied with the services offered and the way the 
+            staff showed care and concern for patients. Cleanliness, which I believe is one 
+            of the most important aspects of any hospital, was very well maintained here. 
+            We are happy with the experience and thankful for the excellent services provided.</p>
+          <p class="collapse" id="t3">
+            Overall it was a good & nice atmosphere. I’m happy with the services provided by the hospital & their caring about the patient. 
+            Cleanness, which is most important in the hospital, was very good in this hospital. We are satisfied with it. 
+            Thank you so much for your good services.
+          </p>
+          <button class="btn btn-sm btn-primary" data-bs-toggle="collapse" data-bs-target="#t3">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/dr1.jpg" class="img-fluid rounded mb-2" alt="Patient testimonial">
+          <h6>Shweta Jhope</h6>
+          <p>The hospital provides a safe environment for female patients, even without attendants. 
+            The nursing care is excellent, and the overall services are of high quality.</p>
+          <p class="collapse" id="t4">
+            It is a safe stay for females, even without any attenders. 
+            Nursing services are very good, and good services overall too.
+          </p>
+          <button class="btn btn-sm btn-primary" data-bs-toggle="collapse" data-bs-target="#t4">View More</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Blog Section -->
+    <h3 class="section-title">From Our Blog</h3>
+    <div class="row">
+       
+
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/sip.jpg" class="img-fluid rounded mb-2" alt="Blog image">
+          <h5>Sip Away the Strain</h5>
+          <p>Amid the hustle and bustle of daily life, back pain often sneaks in as an unwelcome companion, disrupting comfort and routine. 
+            While there are many remedies available, turning to nature’s healing powers through soothing, pain-relieving beverages can be both enjoyable and effective. 
+            From the warmth of turmeric-infused milk to the gentle spiciness of ginger-green tea and the immunity-boosting properties of tulsi juice,
+             these natural drinks offer a delightful way to ease discomfort and support overall well-being.</p>
+          <p class="collapse" id="b1">
+            In the hustle and bustle of our daily lives, the unwelcome companion of back pain often seeks to make its presence felt. 
+            While there are various remedies available, exploring the healing powers of nature through soothing and pain-relieving drinks 
+            can be a delightful and effective approach. From turmeric-infused milk to ginger-green tea and tulsi juice, discover a repertoire of healing beverages.
+          </p>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#b1">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/bring.jpg" class="img-fluid rounded mb-2" alt="Blog image">
+          <h5>Bring your Back on Track</h5>
+          <p>In the hustle and bustle of our daily lives, back pain often quietly sneaks in, disrupting our routines and comfort.
+             While there are many treatments and therapies available, turning to the natural healing powers of certain beverages can be both soothing and effective. 
+             From golden turmeric milk that warms and rejuvenates, to refreshing ginger-green tea that eases inflammation, and tulsi juice that boosts immunity, 
+             nature offers a variety of remedies to support overall well-being. 
+            Incorporating these drinks into your daily routine can provide gentle relief, nourish the body, and offer a delightful way to care for yourself from within.</p>
+          <p class="collapse" id="b2">
+            Stressful life, travelling, workouts or ageing- all these lead to one most common health problem i.e., backache. 
+            Remedies include camphor in coconut oil massage and eucalyptus oil hot water bath. 
+            Simple, safe, and effective remedies to relax and recover naturally.
+          </p>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#b2">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/acne.jpg" class="img-fluid rounded mb-2" alt="Blog image">
+          <h5>Your Skin deserves more than just Acne</h5>
+          <p>Acne begins when the sebaceous glands produce excess sebum, which can block pores. 
+            This blockage, combined with bacterial growth, leads to inflammation, irritation, and the formation of raised, unsightly blemishes. 
+            By following safe skincare practices and avoiding harmful cosmetic triggers, you can help manage acne effectively and maintain healthier, clearer skin.</p>
+          <p class="collapse" id="b3">
+            Acne starts with the over-production of sebum from sebaceous glands, leading to pore blockage. 
+            Infection from bacteria causes inflammation, irritation, and unattractive raised surfaces. 
+            Learn safe skincare tips and avoid harmful cosmetic triggers.
+          </p>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#b3">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/brainboots.jpg" class="img-fluid rounded mb-2" alt="Blog image">
+          <h5>Brain Boost: Herbs for Mental Health</h5>
+          <p>Herbs can help “normalize” the nervous system, supporting stability and enhancing mental function. They offer a safe, effective, 
+            and non-habit-forming way to boost mental clarity, 
+            focus, and overall cognitive performance, making them a natural ally for maintaining sharpness and calmness in daily life.</p>
+          <p class="collapse" id="b4">
+            Herbs promote a “normalizing effect” on the nervous system, helping stabilize and enhance mental function. 
+            They provide safe, effective, and non-habit forming support for mental clarity and performance.
+          </p>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#b4">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/agnimantha.jpg" class="img-fluid rounded mb-2" alt="Blog image">
+          <h5>Amazing Agnimantha</h5>
+          <p>Herbs can have a “normalizing effect” on the nervous system, supporting stability and improving mental function. 
+            They offer a safe, effective, and non-habit-forming way to enhance mental clarity, focus, and overall cognitive performance.</p>
+          <p class="collapse" id="b5">
+            Agnimantha is a vital herb in Ayurveda, valued for cardiac care, edema, and more. 
+            Its roots are part of Dashamula, and bark contributes to Chyavanprash. 
+            A powerhouse herb with centuries of proven benefits.
+          </p>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#b5">View More</button>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="images/warts.jpg" class="img-fluid rounded mb-2" alt="Blog image">
+          <h5>Weary of Warts?</h5>
+          <p>Warts are small, rough growths caused by the human papillomavirus (HPV), commonly appearing on the hands and feet. 
+            In Ayurveda, they are known as "Charmakeela." 
+            Discover safe and natural remedies that can help treat and heal warts effectively.</p>
+          <p class="collapse" id="b6">
+            Warts are small rough growths caused by HPV. They appear mostly on hands and feet, 
+            and Ayurveda calls them "Charmakeela." Learn safe, natural treatments to heal warts effectively.
+          </p>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#b6">View More</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+    
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

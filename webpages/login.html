@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="healthcareApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Healthcare Management - Login</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh; margin: 0;
+    }
+    .login-container {
+      background: #fff; padding: 40px 30px;
+      border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      width: 350px; text-align: center; animation: fadeIn 1s ease-in-out;
+    }
+    .login-container img { width: 70px; margin-bottom: 15px; }
+    .login-container h2 { margin-bottom: 20px; color: #333; }
+    .input-group { margin-bottom: 20px; }
+    .input-group input {
+      width: 100%; padding: 12px; border: 1px solid #ccc;
+      border-radius: 8px; font-size: 14px; transition: 0.3s;
+    }
+    .input-group input:focus {
+      border-color: #4facfe;
+      box-shadow: 0px 0px 5px rgba(79,172,254,0.5);
+      outline: none;
+    }
+    button {
+      width: 100%; padding: 12px;
+      background: linear-gradient(90deg, #4facfe, #00f2fe);
+      color: white; font-weight: bold;
+      border: none; border-radius: 8px;
+      cursor: pointer; font-size: 16px; transition: 0.3s;
+    }
+    button:hover { opacity: 0.9; }
+    #result { margin-top: 15px; font-weight: bold; }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body ng-controller="LoginController">
+
+  <div class="login-container">
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966488.png" alt="Healthcare Logo">
+    <h2>Healthcare Login</h2>
+
+    <!-- Mobile Number -->
+    <div class="input-group">
+      <input type="text" ng-model="user.mobno" placeholder="Enter Mobile Number / ID" required />
+    </div>
+
+    <!-- Password -->
+    <div class="input-group">
+      <input type="password" ng-model="user.password" placeholder="Enter Password" required />
+    </div>
+
+    <button ng-click="login()">Login</button>
+    <p id="result" ng-style="{'color': resultColor}">{{resultMessage}}</p>
+  </div>
+
+  <script>
+    var app = angular.module("healthcareApp", []);
+
+    app.controller("LoginController", function($scope, $http, $window) {
+      $scope.user = {};
+      $scope.resultMessage = "";
+      $scope.resultColor = "black";
+
+     $scope.login = function() {
+  $http.post("http://localhost:8082/api/auth/login", {
+      mobno: $scope.user.mobno,
+      password: $scope.user.password
+  }, {
+      headers: { 'Content-Type': 'application/json' }
+  }).then(function(response) {
+      const data = response.data;
+      $scope.resultMessage = "Login successful!";
+      $scope.resultColor = "green";
+
+      localStorage.setItem("userId", data.id);
+      localStorage.setItem("userRole", data.role);
+      localStorage.setItem("userName", data.role === "DOCTOR" ? data.drname : data.patientname);
+
+      if (data.role === "DOCTOR") {
+          $window.location.href = "doctor_dashboard.html";
+      } else if (data.role === "PATIENT") {
+          $window.location.href = "patient_dashboard.html";
+      }
+  }, function(error) {
+      $scope.resultMessage = "Invalid credentials!";
+      $scope.resultColor = "red";
+      console.error("Login failed:", error);
+  });
+};
+
+
+    });
+  </script>
+</body>
+</html>

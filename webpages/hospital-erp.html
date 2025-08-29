@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="hospitalApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital ERP System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+  
+  <style>
+    body { background: #f8f9fa; }
+    .navbar-brand { font-weight: bold; }
+    .card { border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body ng-controller="MainCtrl as main">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand">Hospital ERP</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#!/patients">Patients</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!/doctors">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!/appointments">Appointments</a></li>
+          <li class="nav-item"><a class="nav-link" href="patients.html">Patient Records</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard_index.html" style="margin-left: 550px;">IAM Hospital(Dashboard)</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container mt-4">
+    <div ng-view></div>
+  </div>
+
+  <script>
+    var app = angular.module("hospitalApp", ["ngRoute"]);
+
+    app.config(function($routeProvider) {
+      $routeProvider
+        .when("/patients", {
+  template: `
+    <div class="card p-4" ng-controller="PatientCtrl as pc">
+      <h3>Patient Registration</h3>
+      <form ng-submit="pc.savePatient()">
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" ng-model="pc.form.name" placeholder="Enter name" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Contact Number</label>
+          <input type="text" class="form-control" ng-model="pc.form.contact" placeholder="10-digit number" maxlength="10" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <textarea class="form-control" ng-model="pc.form.address" placeholder="Enter address" required></textarea>
+        </div>
+        <button class="btn btn-success" type="submit">Save</button>
+      </form>
+    </div>
+  `
+})
+
+        .when("/doctors", {
+          template: `
+            <div class="card p-4" ng-controller="DoctorCtrl as dc">
+              <h3>Doctor Management</h3>
+              <form class="row g-3" ng-submit="dc.saveDoctor()">
+                <div class="col-md-2">
+                  <input type="number" ng-model="dc.form.id" class="form-control" placeholder="ID (auto)" readonly>
+                </div>
+                <div class="col-md-2">
+                  <input type="text" ng-model="dc.form.name" class="form-control" placeholder="Doctor Name" required>
+                </div>
+                <div class="col-md-2">
+                  <input type="text" ng-model="dc.form.specialty" class="form-control" placeholder="Specialty" required>
+                </div>
+                <div class="col-md-2">
+                  <input type="text" ng-model="dc.form.contact" class="form-control" placeholder="Contact" required>
+                </div>
+                <div class="col-md-2">
+                  <input type="email" ng-model="dc.form.email" class="form-control" placeholder="Email">
+                </div>
+                <div class="col-md-2">
+                  <input type="number" ng-model="dc.form.fees" class="form-control" placeholder="Fees">
+                </div>
+                <div class="col-md-12">
+                  <button class="btn btn-primary" type="submit">Save</button>
+                </div>
+              </form>
+
+              <hr>
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Specialty</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Fees</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="doc in dc.doctors">
+                    <td>{{doc.id}}</td>
+                    <td>{{doc.name}}</td>
+                    <td>{{doc.specialty}}</td>
+                    <td>{{doc.contact}}</td>
+                    <td>{{doc.email}}</td>
+                    <td>{{doc.fees}}</td>
+                    <td>
+                      <button class="btn btn-sm btn-warning" ng-click="dc.editDoctor(doc)">Edit</button>
+                      <button class="btn btn-sm btn-danger" ng-click="dc.deleteDoctor(doc.id)">Delete</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        })
+        .when("/appointments", {
+  template: `
+    <div class="card p-4" ng-controller="AppointmentCtrl as ac">
+      <h3>Appointment Booking</h3>
+      <form class="row g-3" ng-submit="ac.saveAppointment()">
+
+        <div class="col-md-3">
+          <input type="text" ng-model="ac.form.patientName" class="form-control" placeholder="Patient Name" required>
+        </div>
+
+        <div class="col-md-3">
+          <input type="text" ng-model="ac.form.patientContact" class="form-control" placeholder="Patient Contact" maxlength="10">
+        </div>
+
+        <div class="col-md-3">
+          <input type="text" ng-model="ac.form.reason" class="form-control" placeholder="Reason for Visit">
+        </div>
+
+        <div class="col-md-3">
+          <select ng-model="ac.form.doctorId" class="form-select" required>
+            <option ng-repeat="doc in ac.doctors" value="{{doc.id}}">
+              {{doc.name}} ({{doc.specialty}}) - {{doc.fees}}₹
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <input type="date" ng-model="ac.form.date" class="form-control" required>
+        </div>
+
+        <div class="col-md-3">
+          <input type="time" ng-model="ac.form.time" class="form-control">
+        </div>
+
+        <div class="col-md-3">
+          <select ng-model="ac.form.status" class="form-select">
+            <option value="BOOKED">BOOKED</option>
+            <option value="CANCELLED">CANCELLED</option>
+            <option value="COMPLETED">COMPLETED</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <button class="btn btn-success w-100" type="submit">Book</button>
+        </div>
+      </form>
+
+      <hr>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Contact</th>
+            <th>Reason</th>
+            <th>Doctor</th>
+            <th>Specialty</th>
+            <th>Email</th>
+            <th>Fees</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="appt in ac.appointments">
+            <td>{{appt.patientName}}</td>
+            <td>{{appt.patientContact}}</td>
+            <td>{{appt.reason}}</td>
+            <td>{{appt.doctor.name}}</td>
+            <td>{{appt.doctor.specialty}}</td>
+            <td>{{appt.doctor.email}}</td>
+            <td>{{appt.doctor.fees}}</td>
+            <td>{{appt.date}}</td>
+            <td>{{appt.time}}</td>
+            <td>{{appt.status}}</td>
+            <td>
+              <button class="btn btn-sm btn-danger" ng-click="ac.deleteAppointment(appt.id)">Cancel</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `
+})
+
+        .otherwise({ redirectTo: "/patients" });
+    });
+
+    // MainCtrl
+    app.controller("MainCtrl", function() {});
+
+    // Doctor Controller
+    app.controller("DoctorCtrl", function($http) {
+      var vm = this;
+      vm.doctors = [];
+      vm.form = {};
+
+      function loadDoctors() {
+        $http.get("http://localhost:8082/api/doctors").then(res => {
+          vm.doctors = res.data;
+        });
+      }
+
+      vm.saveDoctor = function() {
+        if (vm.form.id) {
+          $http.put("http://localhost:8082/api/doctors/" + vm.form.id, vm.form).then(loadDoctors);
+        } else {
+          $http.post("http://localhost:8082/api/doctors", vm.form).then(loadDoctors);
+        }
+        vm.form = {};
+      };
+
+      vm.editDoctor = function(doc) {
+        vm.form = angular.copy(doc);
+      };
+
+      vm.deleteDoctor = function(id) {
+        $http.delete("http://localhost:8082/api/doctors/" + id).then(loadDoctors);
+      };
+
+      loadDoctors();
+    });
+
+    
+        // Appointment Controller
+    app.controller("AppointmentCtrl", function($http) {
+      var vm = this;
+      vm.appointments = [];
+      vm.doctors = [];
+      vm.form = {};
+
+      function loadAppointments() {
+        $http.get("http://localhost:8082/api/appointments").then(res => {
+          vm.appointments = res.data;
+        });
+      }
+
+      function loadDoctors() {
+        $http.get("http://localhost:8082/api/doctors").then(res => {
+          vm.doctors = res.data;
+        });
+      }
+
+      vm.saveAppointment = function() {
+        let payload = angular.copy(vm.form);
+
+        if (payload.doctorId) {
+          payload.doctor = { id: payload.doctorId };
+          delete payload.doctorId;
+        }
+
+        if (payload.date instanceof Date) {
+          payload.date = payload.date.toISOString().split("T")[0];
+        }
+        if (payload.time instanceof Date) {
+          payload.time = payload.time.toISOString().split("T")[1].substring(0, 8);
+        }
+
+        $http.post("http://localhost:8082/api/appointments", payload).then(() => {
+          loadAppointments();
+          vm.form = {};
+        });
+      };
+
+      vm.deleteAppointment = function(id) {
+        $http.delete("http://localhost:8082/api/appointments/" + id).then(loadAppointments);
+      };
+
+      loadDoctors();
+      loadAppointments();
+    });
+
+    
+    app.controller("PatientCtrl", function($http) {
+      var vm = this;
+      vm.form = {};
+
+      vm.savePatient = function() {
+        $http.post("http://localhost:8082/api/register", vm.form).then(() => {
+          alert("Patient saved successfully!");
+          vm.form = {}; // reset form after save
+        }, err => {
+          alert("Error while saving patient!");
+          console.error(err);
+        });
+      };
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gynecology & Obstetrics | IAM Hospital - Chhattisgarh</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background-color: #f9fafb; }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                  url('images/gynology.jpg') center/cover no-repeat;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      height: 60vh;
+      margin-top: 5px;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      animation: fadeInDown 1s ease;
+    }
+
+    /* Section Titles */
+    h2.section-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    h2.section-title::after {
+      content: "";
+      width: 60px;
+      height: 3px;
+      background: #e83e8c;
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 3px;
+    }
+
+    /* Cards */
+    .service-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .service-card i {
+      font-size: 2.2rem;
+      color: #e83e8c;
+      margin-bottom: 12px;
+    }
+
+    /* Doctors */
+    .doctor-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    .doctor-card img {
+      border-radius: 50%;
+      width: 120px;
+      margin-bottom: 12px;
+    }
+    .doctor-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Appointment CTA */
+    .appointment-section {
+      background: linear-gradient(135deg, #e83e8c, #fd7e14);
+      color: #fff;
+      padding: 50px 20px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    /* Keyframes */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="hospital-erp.html">IAM Hospital</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="departments.html" class="nav-link">Department(Home)</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Header -->
+<header class="page-header">
+  <div>
+    <h1>Gynecology & Obstetrics</h1>
+    <p class="lead">Expert care for women’s health, pregnancy, fertility, and reproductive system disorders.</p>
+  </div>
+</header>
+
+<!-- Overview -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title">Department Overview</h2>
+    <p class="text-center text-muted px-md-5">
+      The Gynecology & Obstetrics Department at IAM Hospital is committed to delivering exceptional care for women at every stage of life. 
+      From routine checkups and fertility treatments to high-risk pregnancy management and advanced surgical procedures, 
+      our expert team ensures world-class care in a compassionate environment.
+    </p>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title">Our Key Services</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fa-solid fa-baby"></i>
+          <h5>Maternity & Childbirth</h5>
+          <p>Comprehensive antenatal, delivery, and postnatal care with modern birthing facilities.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fa-solid fa-venus"></i>
+          <h5>Women’s Wellness</h5>
+          <p>Annual checkups, menstrual health, menopause care, and preventive screenings.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <h5>Fertility Treatments</h5>
+          <p>Advanced infertility evaluation, IVF, IUI, and reproductive endocrinology services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Doctors -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title">Meet Our Specialists</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="doctor-card">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Doctor">
+          <h5>Dr. Meera Sharma</h5>
+          <p class="text-muted">Senior Gynecologist</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="doctor-card">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Doctor">
+          <h5>Dr. Anjali Verma</h5>
+          <p class="text-muted">Obstetrics Specialist</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="doctor-card">
+          <img src="https://randomuser.me/api/portraits/women/52.jpg" alt="Doctor">
+          <h5>Dr. Kavita Singh</h5>
+          <p class="text-muted">Fertility Expert</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Appointment CTA -->
+<section class="appointment-section container my-5">
+  <h2 class="fw-bold">Book Your Appointment Today</h2>
+  <p class="mb-4">Get expert consultation from our Gynecology & Obstetrics specialists for personalized care.</p>
+  <a href="appointments.html" class="btn btn-light btn-lg fw-bold"><i class="fa fa-calendar-check"></i> Book Appointment</a>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-4">
+  <p class="mb-0">&copy; 2025 IAM Hospital, Chhattisgarh. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
